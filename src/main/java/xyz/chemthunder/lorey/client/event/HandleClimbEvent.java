@@ -31,48 +31,50 @@ public class HandleClimbEvent implements ClientTickEvents.StartTick {
         ClientLevel localLevel = client.level;
         if (localLevel == null) return;
 
-        boolean using = localPlayer.getAttachedOrElse(Lorey.RIGHT_CLICK_DOWN, false);
+        if (localPlayer.hasAttached(Lorey.ROACH)) {
+            boolean using = localPlayer.getAttachedOrElse(Lorey.RIGHT_CLICK_DOWN, false);
 
-        if (localPlayer.getMainHandItem().isEmpty()) {
-            if (using) {
-                if (climbPos == null) {
-                    HitResult hitResult = localPlayer.pick(4.67, 0.0F, true);
+            if (localPlayer.getMainHandItem().isEmpty()) {
+                if (using) {
+                    if (climbPos == null) {
+                        HitResult hitResult = localPlayer.pick(4.67, 0.0F, true);
 
-                    if (hitResult instanceof BlockHitResult blockHitResult) {
-                        if (!localLevel.getBlockState(blockHitResult.getBlockPos()).isAir()) {
-                            climbPos = blockHitResult.getLocation();
+                        if (hitResult instanceof BlockHitResult blockHitResult) {
+                            if (!localLevel.getBlockState(blockHitResult.getBlockPos()).isAir()) {
+                                climbPos = blockHitResult.getLocation();
 
-                            client.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.HORSE_BREATHE, 0.09F));
+                                client.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.HORSE_BREATHE, 0.09F));
 
-                            ClientPlayNetworking.send(new SetHoldingPayload(true, climbPos));
+                                ClientPlayNetworking.send(new SetHoldingPayload(true, climbPos));
+                            }
+                        }
+                    } else {
+                        if (climbPos.distanceTo(localPlayer.position()) > 10) {
+                            removeGrabPoint(localPlayer);
+
+                            client.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.BOGGED_HURT, 0.09F));
                         }
                     }
                 } else {
-                    if (climbPos.distanceTo(localPlayer.position()) > 10) {
+                    if (climbPos != null) {
                         removeGrabPoint(localPlayer);
 
                         client.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.BOGGED_HURT, 0.09F));
                     }
                 }
-            } else {
-                if (climbPos != null) {
-                    removeGrabPoint(localPlayer);
-
-                    client.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.BOGGED_HURT, 0.09F));
-                }
             }
-        }
 
-        if (climbPos != null) {
-            localLevel.addParticle(
-                    new DustParticleOptions(0xFFff0000, 2.0F),
-                    climbPos.x,
-                    climbPos.y,
-                    climbPos.z,
-                    0,
-                    0,
-                    0
-            );
+            if (climbPos != null) {
+                localLevel.addParticle(
+                        new DustParticleOptions(0xFFff0000, 2.0F),
+                        climbPos.x,
+                        climbPos.y,
+                        climbPos.z,
+                        0,
+                        0,
+                        0
+                );
+            }
         }
     }
 

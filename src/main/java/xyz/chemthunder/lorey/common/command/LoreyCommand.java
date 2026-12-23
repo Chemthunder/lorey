@@ -21,7 +21,7 @@ import static net.minecraft.commands.Commands.literal;
 @SuppressWarnings("unused")
 public class LoreyCommand {
     public static void load(CommandDispatcher<CommandSourceStack> stack, CommandBuildContext commandBuildContext, Commands.CommandSelection commandSelection) {
-        stack.register(literal("lorey")
+        stack.register(literal("lorey").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                 .then(literal("roachify")
                         .then(argument("target", EntityArgument.player())
                                 .then(argument("mode", StringArgumentType.string())
