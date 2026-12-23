@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "package": "xyz.chemthunder.lorey.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "PlayerMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  },
+  "client": [
+    "client.MinecraftMixin"
+  ]
+}

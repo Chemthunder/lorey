@@ -1,0 +1,30 @@
+{
+	"schemaVersion": 1,
+	"id": "lorey",
+	"version": "${version}",
+	"name": "Lorey",
+	"description": "",
+	"authors": [
+		"Chemthunder"
+	],
+	"license": "ARR",
+	"icon": "assets/lorey/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"xyz.chemthunder.lorey.common.Lorey"
+		],
+		"client": [
+			"xyz.chemthunder.lorey.client.LoreyClient"
+		]
+	},
+	"mixins": [
+		"lorey.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.15.11",
+		"minecraft": "~1.21.11",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}
