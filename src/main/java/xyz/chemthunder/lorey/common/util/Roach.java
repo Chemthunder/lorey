@@ -110,7 +110,7 @@ public class Roach {
                                 Attributes.ATTACK_DAMAGE,
                                 new AttributeModifier(
                                         id("short_dama"),
-                                        -0.1,
+                                        -0.8,
                                         AttributeModifier.Operation.ADD_VALUE
                                 )
                         )
